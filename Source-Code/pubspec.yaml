@@ -1,0 +1,29 @@
+name: voice_todo
+description: A voice-first task manager for Android and the web.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_local_notifications: ^17.2.4
+  flutter_tts: ^4.2.2
+  intl: ^0.20.2
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  sembast: ^3.8.5+1
+  sembast_web: ^2.4.0+4
+  speech_to_text: ^7.0.0
+  flutter_timezone: ^1.0.8
+  timezone: ^0.9.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

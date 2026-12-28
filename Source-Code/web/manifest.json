@@ -1,0 +1,9 @@
+{
+  "name": "VoiceTodo",
+  "short_name": "VoiceTodo",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#2563eb",
+  "description": "A voice-first task manager for English and Tamil."
+}
