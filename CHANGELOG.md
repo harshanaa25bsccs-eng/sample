@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [120d723] - 2026-12-28 11:33:40 IST
+
+- **Progression**: `0bc95d4` --> `120d723`
+- **Old Commit Hash**: `0bc95d4`
+- **New Commit Hash**: `120d723`
+- **Timestamp (IST)**: `2026-12-28 11:33:40 IST`
+- **Commit Message**: `feat: add VoiceTodo task manager`
+
+### Progression Summary
+Added the Flutter VoiceTodo app for Android and the web, with a responsive dashboard, voice and text task commands, English and Tamil support, and local persistence.
+Added task summaries, recurring-task handling, Android reminders, platform permission setup, and focused parser and repository tests.
+
+### Keylogger Report
+No keylogger `.log` file was present in `setup/keylogger/Windows/logs/` for this commit.
+There is no session log to compare with the staged VoiceTodo app changes.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
