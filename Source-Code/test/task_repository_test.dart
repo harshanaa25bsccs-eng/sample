@@ -16,6 +16,10 @@ void main() {
       category: 'College',
       priority: 'High',
       repeatWeekday: DateTime.monday,
+      subtasks: const [
+        TodoSubtask(id: 'task-1-step-1', title: 'Create outline', completed: true),
+        TodoSubtask(id: 'task-1-step-2', title: 'Write draft'),
+      ],
     );
 
     await repository.save([task]);
@@ -29,6 +33,10 @@ void main() {
     expect(loaded.single.category, task.category);
     expect(loaded.single.priority, task.priority);
     expect(loaded.single.repeatWeekday, task.repeatWeekday);
+    expect(loaded.single.subtasks, hasLength(2));
+    expect(loaded.single.subtasks.first.title, 'Create outline');
+    expect(loaded.single.subtasks.first.completed, isTrue);
+    expect(loaded.single.subtasks.last.completed, isFalse);
     await database.close();
   });
 }

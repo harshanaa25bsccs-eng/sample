@@ -6,12 +6,28 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../models/todo_task.dart';
 
+class ReminderBatchResult {
+  const ReminderBatchResult({
+    required this.eligibleCount,
+    required this.scheduledCount,
+    required this.failedCount,
+    required this.platformSupported,
+  });
+
+  final int eligibleCount;
+  final int scheduledCount;
+  final int failedCount;
+  final bool platformSupported;
+}
+
 class ReminderService {
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
 
   bool get _supported =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  bool get isSupported => _supported;
 
   Future<bool?> initialize() async {
     if (!_supported) return null;
@@ -48,6 +64,40 @@ class ReminderService {
         ),
       ),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+    );
+  }
+
+  Future<ReminderBatchResult> schedulePending(List<TodoTask> tasks) async {
+    final now = DateTime.now();
+    final eligible = tasks
+        .where(
+          (task) =>
+              !task.completed && task.dueAt != null && task.dueAt!.isAfter(now),
+        )
+        .toList();
+    if (!_supported) {
+      return ReminderBatchResult(
+        eligibleCount: eligible.length,
+        scheduledCount: 0,
+        failedCount: 0,
+        platformSupported: false,
+      );
+    }
+    var scheduledCount = 0;
+    var failedCount = 0;
+    for (final task in eligible) {
+      try {
+        await schedule(task);
+        scheduledCount++;
+      } catch (_) {
+        failedCount++;
+      }
+    }
+    return ReminderBatchResult(
+      eligibleCount: eligible.length,
+      scheduledCount: scheduledCount,
+      failedCount: failedCount,
+      platformSupported: true,
     );
   }
 
